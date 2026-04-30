@@ -1,0 +1,139 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0d0d0d;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #e0e0e0;
+}
+
+#panel-login {
+    background-color: #1e1e1e;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+#panel-login::before {
+    content: "✦";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid #c9a84c;
+    color: #c9a84c;
+    font-size: 20px;
+}
+
+#panel-login h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+}
+
+.form-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #aaa;
+}
+
+.form-group input {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    color: #e0e0e0;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #555;
+}
+
+.form-group input:focus {
+    border-color: #666;
+}
+
+.forgot-password {
+    width: 100%;
+    text-align: right;
+    margin-top: -0.8rem;
+}
+
+.forgot-password a {
+    font-size: 0.85rem;
+    color: #888;
+    text-decoration: none;
+}
+
+.forgot-password a:hover {
+    color: #ccc;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #2e2e2e;
+    color: #ffffff;
+    border: 1px solid #444;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #3a3a3a;
+}
+
+.register-link {
+    font-size: 0.85rem;
+    color: #888;
+    text-align: center;
+}
+
+.register-link a {
+    color: #c9a84c;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+.error-message {
+    font-size: 0.78rem;
+    color: #e05c5c;
+    margin-top: 0.2rem;
+}
+
+.input-error {
+    border-color: #e05c5c !important;
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/StyleInscription.css">
+    <script src="JS/FormulaireInscription.js" defer></script>
+    <title>Inscription</title>
+</head>
+<body>
+
+    <form id="panel-register">
+        <h2>Bienvenue</h2>
+        <p class="register-subtitle">Créez votre espace personnel</p>
+
+        <div class="form-group">
+            <label for="register-name">Nom d'utilisateur</label>
+            <input type="text" id="register-name" name="name" placeholder="votre nom d'utilisateur">
+        </div>
+
+        <div class="form-group">
+            <label for="register-email">Adresse e-mail</label>
+            <input type="email" id="register-email" name="email" placeholder="vous@exemple.com">
+        </div>
+
+        <div class="form-group">
+            <label for="register-password">Mot de passe</label>
+            <input type="password" id="register-password" name="password" placeholder="••••••••">
+        </div>
+
+        <div class="form-group">
+            <label for="register-confirm">Confirmer le mot de passe</label>
+            <input type="password" id="register-confirm" name="confirm" placeholder="••••••••">
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="btn-submit">S'inscrire</button>
+        </div>
+
+        <p class="login-link">Déjà un compte ? <a href="index.html">Se connecter</a></p>
+    </form>
+</body>
+</html>
