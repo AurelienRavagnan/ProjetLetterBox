@@ -1,0 +1,149 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0d0d0d;
+    font-family: 'Segoe UI', sans-serif;
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+#main-header {
+    background-color: #1a1a1a;
+    border-bottom: 1px solid #2e2e2e;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+#logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #c9a84c;
+    text-decoration: none;
+}
+
+#main-nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+#main-nav a {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+#main-nav a:hover {
+    color: #ffffff;
+}
+
+#main-nav a.active {
+    color: #ffffff;
+}
+
+#logout {
+    color: #c9a84c !important;
+}
+
+#main-content {
+    max-width: 1400px;
+    margin: 2.5rem auto;
+    padding: 0 2rem;
+}
+
+#main-content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    padding-left: 0.5rem;
+    border-left: 3px solid #c9a84c;
+}
+
+#sous-titre {
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
+    padding-left: 0.5rem;
+}
+
+#films-notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ── CARTE FILM ── */
+.film-card {
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.film-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.film-card img {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    display: block;
+}
+
+.film-card-info {
+    padding: 0.6rem 0.8rem;
+}
+
+.film-card-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #e0e0e0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.film-card-note {
+    font-size: 0.85rem;
+    color: #c9a84c;
+    margin-top: 0.3rem;
+    letter-spacing: 0.05em;
+}
+
+/* ── MESSAGE VIDE ── */
+#message-vide {
+    text-align: center;
+    color: #555;
+    font-size: 1rem;
+    margin-top: 5rem;
+    grid-column: 1 / -1;
+}
+
+#message-vide a {
+    color: #c9a84c;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+#message-vide a:hover {
+    text-decoration: underline;
+}

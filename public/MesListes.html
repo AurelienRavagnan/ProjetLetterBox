@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/StyleMesListes.css">
+    <script src="JS/MesListes.js" defer></script>
+    <title>MoviesBox - Mes Listes</title>
+</head>
+<body>
+
+    <header id="main-header">
+        <div id="header-top">
+            <a href="accueil.html" id="logo">MoviesBox</a>
+            <nav id="main-nav">
+                <a href="MesFilms.html">Mes films</a>
+                <a href="MesListes.html" class="active">Mes listes</a>
+                <a href="Connexion.html" id="logout">Déconnexion</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <div id="main-header-listes">
+            <div>
+                <h2>Mes listes</h2>
+                <p id="sous-titre">Organisez vos films par listes</p>
+            </div>
+            <button id="btn-nouvelle-liste">+ Nouvelle liste</button>
+        </div>
+
+        <div id="nouvelle-liste-form" class="hidden">
+            <input type="text" id="input-nouvelle-liste" placeholder="Nom de la liste">
+            <button id="btn-confirmer-liste">Créer</button>
+        </div>
+        <p id="liste-message"></p>
+
+        <div id="listes-container"></div>
+
+    </main>
+
+</body>
+</html>

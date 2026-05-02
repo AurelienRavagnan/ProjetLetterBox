@@ -1,0 +1,267 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0d0d0d;
+    font-family: 'Segoe UI', sans-serif;
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+#main-header {
+    background-color: #1a1a1a;
+    border-bottom: 1px solid #2e2e2e;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+#logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #c9a84c;
+    text-decoration: none;
+}
+
+#main-nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+#main-nav a {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+#main-nav a:hover {
+    color: #ffffff;
+}
+
+#logout {
+    color: #c9a84c !important;
+}
+
+#film-detail {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+#film-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: blur(20px) brightness(0.2);
+    z-index: -1;
+}
+
+#film-content {
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+    margin-top: 2rem;
+}
+
+#film-poster-wrapper {
+    flex-shrink: 0;
+}
+
+#film-poster {
+    width: 280px;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+}
+
+#film-infos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    flex: 1;
+}
+
+#film-titre {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+#film-tagline {
+    font-style: italic;
+    color: #888;
+    font-size: 1rem;
+}
+
+#film-meta {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+#film-note-tmdb {
+    color: #c9a84c;
+    font-weight: 600;
+}
+
+#film-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.genre-tag {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    border-radius: 20px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    color: #ccc;
+}
+
+#film-synopsis {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #ccc;
+    max-width: 700px;
+}
+
+#film-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.action-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #aaa;
+    margin-bottom: 0.5rem;
+}
+
+/* ── ÉTOILES ── */
+#etoiles {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.etoile {
+    font-size: 2rem;
+    color: #3a3a3a;
+    cursor: pointer;
+    transition: color 0.15s, transform 0.15s;
+}
+
+.etoile:hover,
+.etoile.survol,
+.etoile.active {
+    color: #c9a84c;
+    transform: scale(1.15);
+}
+
+/* ── LISTES ── */
+#liste-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+#select-liste {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+}
+
+#btn-ajouter-liste,
+#btn-nouvelle-liste,
+#btn-confirmer-liste {
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+}
+
+#btn-ajouter-liste {
+    background-color: #c9a84c;
+    color: #000;
+}
+
+#btn-ajouter-liste:hover {
+    background-color: #b8963e;
+}
+
+#btn-nouvelle-liste {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    color: #e0e0e0;
+}
+
+#btn-nouvelle-liste:hover {
+    background-color: #353535;
+}
+
+#btn-confirmer-liste {
+    background-color: #c9a84c;
+    color: #000;
+}
+
+#btn-confirmer-liste:hover {
+    background-color: #b8963e;
+}
+
+#nouvelle-liste-form {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+#nouvelle-liste-form.hidden {
+    display: none;
+}
+
+#input-nouvelle-liste {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+#liste-message {
+    font-size: 0.85rem;
+    color: #c9a84c;
+    margin-top: 0.5rem;
+    min-height: 1.2rem;
+}

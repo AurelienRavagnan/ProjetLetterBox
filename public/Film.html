@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/StyleFilm.css">
+    <script src="JS/Film.js" defer></script>
+    <title>MoviesBox - Film</title>
+</head>
+<body>
+
+    <header id="main-header">
+        <div id="header-top">
+            <a href="accueil.html" id="logo">MoviesBox</a>
+            <nav id="main-nav">
+                <a href="MesFilms.html">Mes films</a>
+                <a href="MesListes.html">Mes listes</a>
+                <a href="Connexion.html" id="logout">Déconnexion</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="film-detail">
+
+        <div id="film-backdrop"></div>
+
+        <div id="film-content">
+            <div id="film-poster-wrapper">
+                <img id="film-poster" alt="">
+            </div>
+
+            <div id="film-infos">
+                <h1 id="film-titre"></h1>
+                <p id="film-tagline"></p>
+
+                <div id="film-meta">
+                    <span id="film-date"></span>
+                    <span id="film-duree"></span>
+                    <span id="film-note-tmdb"></span>
+                </div>
+
+                <div id="film-genres"></div>
+                <p id="film-synopsis"></p>
+
+                <div id="film-actions">
+
+                    <div id="notation">
+                        <p class="action-label">Votre note</p>
+                        <div id="etoiles">
+                            <span class="etoile" data-valeur="1">★</span>
+                            <span class="etoile" data-valeur="2">★</span>
+                            <span class="etoile" data-valeur="3">★</span>
+                            <span class="etoile" data-valeur="4">★</span>
+                            <span class="etoile" data-valeur="5">★</span>
+                        </div>
+                    </div>
+
+                    <div id="ajout-liste">
+                        <p class="action-label">Ajouter à une liste</p>
+                        <div id="liste-actions">
+                            <select id="select-liste">
+                                <option value="">-- Choisir une liste --</option>
+                            </select>
+                            <button id="btn-ajouter-liste">Ajouter</button>
+                            <button id="btn-nouvelle-liste">+ Nouvelle liste</button>
+                        </div>
+                        <div id="nouvelle-liste-form" class="hidden">
+                            <input type="text" id="input-nouvelle-liste" placeholder="Nom de la liste">
+                            <button id="btn-confirmer-liste">Créer et ajouter</button>
+                        </div>
+                        <p id="liste-message"></p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

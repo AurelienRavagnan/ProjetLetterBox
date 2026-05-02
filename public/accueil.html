@@ -1,11 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="stylesheet" href="CSS/StyleAccueil.css">
+    <script src="JS/Accueil.js" defer></script>
+    <title>MoviesBox - Accueil</title>
 </head>
 <body>
-    <p>Site en construction</p>
+
+    <header id="main-header">
+        <div id="header-top">
+            <h1 id="logo">MoviesBox</h1>
+            <div id="search-bar">
+                <input type="text" id="search-input" placeholder="Rechercher un film...">
+                <button id="search-btn">🔍</button>
+            </div>
+            <nav id="main-nav">
+                <a href="MesFilms.html">Mes films</a>
+                <a href="MesListes.html">Mes listes</a>
+                <a href="Connexion.html" id="logout">Déconnexion</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <section id="section-populaires">
+            <h2>Films populaires</h2>
+            <div class="films-grid" id="grid-populaires"></div>
+        </section>
+
+        <section id="section-top-rated">
+            <h2>Mieux notés</h2>
+            <div class="films-grid" id="grid-top-rated"></div>
+        </section>
+
+    </main>
+
 </body>
 </html>
