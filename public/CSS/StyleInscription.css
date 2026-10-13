@@ -12,13 +12,15 @@ body {
     align-items: center;
     min-height: 100vh;
     color: #e0e0e0;
+    padding: 1rem;
 }
 
 #panel-register {
     background-color: #1e1e1e;
     border-radius: 16px;
     padding: 2.5rem 2rem;
-    width: 420px;
+    width: 100%;
+    max-width: 420px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -76,6 +78,7 @@ body {
     color: #e0e0e0;
     outline: none;
     transition: border-color 0.2s;
+    width: 100%;
 }
 
 .form-group input::placeholder {
@@ -127,4 +130,16 @@ body {
 
 .input-error {
     border-color: #e05c5c !important;
+}
+
+/* ── RESPONSIVE MOBILE ── */
+@media (max-width: 480px) {
+    #panel-register {
+        padding: 2rem 1.25rem;
+        gap: 1.2rem;
+    }
+
+    #panel-register h2 {
+        font-size: 1.3rem;
+    }
 }

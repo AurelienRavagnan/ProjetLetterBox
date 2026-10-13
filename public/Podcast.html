@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/StylePodcast.css">
+    <link rel="stylesheet" href="CSS/StyleNav.css">
+    <script src="JS/Router.js" defer></script>
+    <script src="JS/Podcast.js" defer></script>
+    <title>Cineclub</title>
+</head>
+<body>
+
+    <header id="main-header">
+        <div id="header-top">
+            <h1 id="logo">Cineclub</h1>
+            <nav id="main-nav">
+                <a href="Accueil">Accueil</a>
+                <a href="MesFilms">Mes films</a>
+                <a href="MesListes">Mes listes</a>
+                <a href="Podcast" class="active">Podcasts</a>
+                <a href="Connexion" id="logout" onclick="seDeconnecter()">Déconnexion</a>
+            </nav>
+        </div>
+    </header>
+    <!-- Dernier écouté -->
+    <div id="dernier-ecoute" style="display:none"></div>
+
+    <!-- Modal listes podcasts -->
+    <div id="modal-listes-overlay" class="modal-pod-overlay">
+        <div id="modal-listes-box" class="modal-pod-box">
+            <button id="modal-listes-close" class="modal-pod-close">✕</button>
+            <h3>Mes listes de podcasts</h3>
+            <div id="modal-listes-content"></div>
+            <div id="modal-nouvelle-liste-form">
+                <input type="text" id="modal-input-liste" placeholder="Nom de la nouvelle liste">
+                <button id="modal-btn-creer-liste">Créer</button>
+            </div>
+            <p id="modal-liste-message"></p>
+        </div>
+    </div>
+
+    <!-- Sélecteur de podcasts -->
+    <div id="podcasts-nav-container">
+        <div id="podcasts-nav"></div>
+    </div>
+
+    <!-- Section admin (vide si pas admin) -->
+    <div id="admin-section"></div>
+
+    <!-- Infos du podcast actif -->
+    <div id="podcast-info"></div>
+
+    <!-- Liste des épisodes -->
+    <main id="main-content">
+        <div class="episodes-header">
+            <h2>Épisodes</h2>
+            <div class="episodes-controls">
+                <button id="btn-tri" title="Trier">↓ Plus récent</button>
+                <button id="btn-mes-listes-pod" title="Mes listes">📋 Mes listes</button>
+            </div>
+        </div>
+        <div id="episodes-container"></div>
+    </main>
+
+</body>
+</html>

@@ -5,12 +5,10 @@ const LANG = "fr-FR";
 
 const grid = document.getElementById("films-notes");
 
-// ── HELPERS LOCALSTORAGE ──
-function getNotes() {
-    return JSON.parse(localStorage.getItem("notes") || "{}");
+function getUtilisateurConnecte() {
+    return JSON.parse(sessionStorage.getItem("utilisateur_connecte") || "null");
 }
 
-// ── RENDU ÉTOILES ──
 function renderEtoiles(note) {
     let etoiles = "";
     for (let i = 1; i <= 5; i++) {
@@ -19,56 +17,62 @@ function renderEtoiles(note) {
     return etoiles;
 }
 
-// ── CHARGEMENT DES FILMS NOTÉS ──
 async function chargerMesFilms() {
-    const notes = getNotes();
-    const filmIds = Object.keys(notes);
+    const utilisateur = getUtilisateurConnecte();
+    if (!utilisateur) return;
 
-    if (filmIds.length === 0) {
-        grid.innerHTML = `
-            <p id="message-vide">
-                Vous n'avez pas encore noté de film.<br>
-                <a href="accueil.html">Découvrir des films</a>
-            </p>`;
-        return;
-    }
-
-    // Récupère les infos de chaque film noté via TMDB
-    const promises = filmIds.map(id =>
-        fetch(`${BASE_URL}/movie/${id}?api_key=${API_KEY}&language=${LANG}`)
-            .then(res => res.json())
-    );
-
-    const films = await Promise.all(promises);
-
-    // Trie par note décroissante
-    films.sort((a, b) => notes[String(b.id)] - notes[String(a.id)]);
-
-    grid.innerHTML = "";
-
-    films.forEach(film => {
-        const note = notes[String(film.id)];
-        const card = document.createElement("div");
-        card.classList.add("film-card");
-
-        const poster = film.poster_path
-            ? `${IMG_URL}${film.poster_path}`
-            : "https://via.placeholder.com/300x450?text=Pas+d%27image";
-
-        card.innerHTML = `
-            <img src="${poster}" alt="${film.title}" loading="lazy">
-            <div class="film-card-info">
-                <div class="film-card-title">${film.title}</div>
-                <div class="film-card-note">${renderEtoiles(note)}</div>
-            </div>
-        `;
-
-        card.addEventListener("click", () => {
-            window.location.href = `film.html?id=${film.id}`;
+    try {
+        const response = await fetch(`/api/users/${utilisateur.id}/notes`, {
+            headers: authHeaders()
         });
 
-        grid.appendChild(card);
-    });
+        if (!response.ok) throw new Error(`Erreur serveur : ${response.status}`);
+
+        const notes = await response.json();
+
+        if (!Array.isArray(notes) || notes.length === 0) {
+            grid.innerHTML = `
+                <p id="message-vide">
+                    Vous n'avez pas encore noté de film.<br>
+                    <a href="Accueil.html">Découvrir des films</a>
+                </p>`;
+            return;
+        }
+
+        const promises = notes.map(n =>
+            fetch(`${BASE_URL}/movie/${n.film_id}?api_key=${API_KEY}&language=${LANG}`)
+                .then(res => res.json())
+                .then(film => ({ ...film, ma_note: n.note }))
+        );
+
+        const films = await Promise.all(promises);
+        films.sort((a, b) => b.ma_note - a.ma_note);
+        grid.innerHTML = "";
+
+        films.forEach(film => {
+            const card = document.createElement("div");
+            card.classList.add("film-card");
+
+            const poster = film.poster_path
+                ? `${IMG_URL}${film.poster_path}`
+                : "https://via.placeholder.com/300x450?text=Pas+d%27image";
+
+            card.innerHTML = `
+                <img src="${poster}" alt="${film.title}" loading="lazy">
+                <div class="film-card-info">
+                    <div class="film-card-title">${film.title}</div>
+                    <div class="film-card-note">${renderEtoiles(film.ma_note)}</div>
+                </div>
+            `;
+
+            card.addEventListener("click", () => allerVers("film", { id: film.id }));
+            grid.appendChild(card);
+        });
+
+    } catch (err) {
+        grid.innerHTML = "<p>Impossible de charger vos films notés.</p>";
+        console.error(err);
+    }
 }
 
 chargerMesFilms();

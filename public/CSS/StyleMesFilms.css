@@ -88,7 +88,6 @@ body {
     gap: 1.5rem;
 }
 
-/* ── CARTE FILM ── */
 .film-card {
     background-color: #1e1e1e;
     border-radius: 10px;
@@ -129,7 +128,6 @@ body {
     letter-spacing: 0.05em;
 }
 
-/* ── MESSAGE VIDE ── */
 #message-vide {
     text-align: center;
     color: #555;
@@ -146,4 +144,25 @@ body {
 
 #message-vide a:hover {
     text-decoration: underline;
+}
+
+/* ── RESPONSIVE TABLETTE ── */
+@media (max-width: 768px) {
+    #main-header {
+        padding: 0.75rem 1rem;
+    }
+
+    #main-nav {
+        gap: 1rem;
+    }
+
+    #main-content {
+        padding: 0 1rem;
+        margin: 1.5rem auto;
+    }
+
+    #films-notes {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 1rem;
+    }
 }

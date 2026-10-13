@@ -11,6 +11,7 @@ body {
     min-height: 100vh;
 }
 
+/* ── HEADER ── */
 #main-header {
     background-color: #1a1a1a;
     border-bottom: 1px solid #2e2e2e;
@@ -56,13 +57,7 @@ body {
     color: #c9a84c !important;
 }
 
-#film-detail {
-    position: relative;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 2rem;
-}
-
+/* ── BACKDROP ── */
 #film-backdrop {
     position: fixed;
     top: 0;
@@ -75,6 +70,14 @@ body {
     z-index: -1;
 }
 
+/* ── CONTENU PRINCIPAL ── */
+#film-detail {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
 #film-content {
     display: flex;
     gap: 3rem;
@@ -82,6 +85,7 @@ body {
     margin-top: 2rem;
 }
 
+/* ── POSTER ── */
 #film-poster-wrapper {
     flex-shrink: 0;
 }
@@ -89,9 +93,10 @@ body {
 #film-poster {
     width: 280px;
     border-radius: 12px;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
 }
 
+/* ── INFOS FILM ── */
 #film-infos {
     display: flex;
     flex-direction: column;
@@ -116,6 +121,7 @@ body {
     gap: 1.5rem;
     font-size: 0.9rem;
     color: #aaa;
+    flex-wrap: wrap;
 }
 
 #film-note-tmdb {
@@ -145,6 +151,7 @@ body {
     max-width: 700px;
 }
 
+/* ── ACTIONS (étoiles, listes, critique) ── */
 #film-actions {
     display: flex;
     flex-direction: column;
@@ -159,6 +166,7 @@ body {
     letter-spacing: 0.08em;
     color: #aaa;
     margin-bottom: 0.5rem;
+    display: block;
 }
 
 /* ── ÉTOILES ── */
@@ -243,6 +251,7 @@ body {
     display: flex;
     gap: 0.75rem;
     margin-top: 0.75rem;
+    flex-wrap: wrap;
 }
 
 #nouvelle-liste-form.hidden {
@@ -264,4 +273,200 @@ body {
     color: #c9a84c;
     margin-top: 0.5rem;
     min-height: 1.2rem;
+}
+
+/* ── CRITIQUE PERSONNELLE ── */
+#critique-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#avis-textarea {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 100px;
+    outline: none;
+    transition: border-color 0.2s;
+    line-height: 1.6;
+}
+
+#avis-textarea:focus {
+    border-color: #c9a84c;
+}
+
+#avis-textarea::placeholder {
+    color: #555;
+}
+
+#critique-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+#btn-publier-avis {
+    padding: 0.6rem 1.2rem;
+    background-color: #c9a84c;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#btn-publier-avis:hover {
+    background-color: #b8963e;
+}
+
+#btn-supprimer-avis {
+    padding: 0.6rem 1.2rem;
+    background: transparent;
+    color: #e05c5c;
+    border: 1px solid rgba(224, 92, 92, 0.3);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+#btn-supprimer-avis:hover {
+    background-color: rgba(224, 92, 92, 0.1);
+    border-color: #e05c5c;
+}
+
+#btn-supprimer-avis.hidden {
+    display: none;
+}
+
+#avis-message {
+    font-size: 0.85rem;
+    color: #c9a84c;
+    min-height: 1.2rem;
+}
+
+/* ── AVIS DES MEMBRES ── */
+#avis-section {
+    max-width: 1400px;
+    margin: 3rem auto 2rem;
+    padding: 2rem 2rem 0;
+    border-top: 1px solid #2e2e2e;
+}
+
+#avis-section > .action-label {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+#avis-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.avis-placeholder {
+    color: #555;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.avis-card {
+    background-color: #1e1e1e;
+    border: 1px solid #2e2e2e;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    transition: border-color 0.2s;
+}
+
+.avis-card:hover {
+    border-color: #3a3a3a;
+}
+
+.avis-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.avis-auteur {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #c9a84c;
+}
+
+.avis-date {
+    font-size: 0.78rem;
+    color: #555;
+}
+
+.avis-contenu {
+    font-size: 0.9rem;
+    color: #ccc;
+    line-height: 1.65;
+    white-space: pre-wrap;
+}
+
+/* ── RESPONSIVE TABLETTE ── */
+@media (max-width: 768px) {
+    #main-header {
+        padding: 0.75rem 1rem;
+    }
+
+    #main-nav {
+        gap: 1rem;
+        font-size: 0.85rem;
+    }
+
+    #film-detail {
+        padding: 1rem;
+    }
+
+    #film-content {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: center;
+    }
+
+    #film-poster {
+        width: 200px;
+    }
+
+    #film-titre {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+    #film-tagline {
+        text-align: center;
+    }
+
+    #film-meta {
+        justify-content: center;
+    }
+
+    #film-genres {
+        justify-content: center;
+    }
+
+    #film-synopsis {
+        font-size: 0.9rem;
+    }
+
+    #avis-section {
+        padding: 2rem 1rem 0;
+        margin: 2rem auto 1.5rem;
+    }
 }

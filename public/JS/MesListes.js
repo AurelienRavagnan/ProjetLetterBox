@@ -5,136 +5,148 @@ const LANG = "fr-FR";
 
 const container = document.getElementById("listes-container");
 
-// ── HELPERS LOCALSTORAGE ──
-function getListes() {
-    return JSON.parse(localStorage.getItem("listes") || "[]");
+function getUtilisateurConnecte() {
+    return JSON.parse(sessionStorage.getItem("utilisateur_connecte") || "null");
 }
 
-function saveListes(listes) {
-    localStorage.setItem("listes", JSON.stringify(listes));
-}
-
-// ── AFFICHAGE DES LISTES ──
 async function afficherListes() {
-    const listes = getListes();
+    const utilisateur = getUtilisateurConnecte();
+    if (!utilisateur) return;
+
     container.innerHTML = "";
 
-    if (listes.length === 0) {
-        container.innerHTML = `
-            <p id="message-vide">
-                Vous n'avez pas encore créé de liste.<br>
-                Cliquez sur <strong>+ Nouvelle liste</strong> pour commencer.
-            </p>`;
-        return;
-    }
+    try {
+        const response = await fetch(`/api/users/${utilisateur.id}/listes`, {
+            headers: authHeaders()
+        });
+        const listes = await response.json();
 
-    for (const liste of listes) {
-        const section = document.createElement("div");
-        section.classList.add("liste-section");
-        section.dataset.listeId = liste.id;
-
-        const header = document.createElement("h3");
-        header.innerHTML = `
-            ${liste.nom}
-            <button class="btn-supprimer-liste" data-id="${liste.id}">🗑 Supprimer la liste</button>
-        `;
-        section.appendChild(header);
-
-        const grid = document.createElement("div");
-        grid.classList.add("liste-films-grid");
-
-        if (!liste.films || liste.films.length === 0) {
-            grid.innerHTML = `<p class="liste-vide">Aucun film dans cette liste.</p>`;
-        } else {
-            const promises = liste.films.map(filmId =>
-                fetch(`${BASE_URL}/movie/${filmId}?api_key=${API_KEY}&language=${LANG}`)
-                    .then(res => res.json())
-            );
-            const films = await Promise.all(promises);
-
-            films.forEach(film => {
-                const card = document.createElement("div");
-                card.classList.add("film-card");
-
-                const poster = film.poster_path
-                    ? `${IMG_URL}${film.poster_path}`
-                    : "https://placehold.co/300x450?text=Pas+d%27image";
-
-                card.innerHTML = `
-                    <img src="${poster}" alt="${film.title}" loading="lazy">
-                    <button class="btn-retirer-film" data-film-id="${film.id}" data-liste-id="${liste.id}">✕</button>
-                    <div class="film-card-info">
-                        <div class="film-card-title">${film.title}</div>
-                    </div>
-                `;
-
-                card.addEventListener("click", (e) => {
-                    if (e.target.classList.contains("btn-retirer-film")) return;
-                    window.location.href = `film.html?id=${film.id}`;
-                });
-
-                grid.appendChild(card);
-            });
+        if (listes.length === 0) {
+            container.innerHTML = `
+                <p id="message-vide">
+                    Vous n'avez pas encore créé de liste.<br>
+                    Cliquez sur <strong>+ Nouvelle liste</strong> pour commencer.
+                </p>`;
+            return;
         }
 
-        section.appendChild(grid);
-        container.appendChild(section);
-    }
+        for (const liste of listes) {
+            const section = document.createElement("div");
+            section.classList.add("liste-section");
+            section.dataset.listeId = liste.id;
 
-    // Supprimer une liste
-    document.querySelectorAll(".btn-supprimer-liste").forEach(btn => {
-        btn.addEventListener("click", () => {
-            const id = parseInt(btn.dataset.id);
-            let listes = getListes();
-            listes = listes.filter(l => l.id !== id);
-            saveListes(listes);
-            afficherListes();
-        });
-    });
+            const header = document.createElement("h3");
+            header.innerHTML = `
+                ${liste.nom}
+                <button class="btn-supprimer-liste" data-id="${liste.id}">🗑 Supprimer la liste</button>
+            `;
+            section.appendChild(header);
 
-    // Retirer un film d'une liste
-    document.querySelectorAll(".btn-retirer-film").forEach(btn => {
-        btn.addEventListener("click", () => {
-            const filmId = String(btn.dataset.filmId);
-            const listeId = parseInt(btn.dataset.listeId);
-            let listes = getListes();
-            const liste = listes.find(l => l.id === listeId);
-            if (liste) {
-                liste.films = liste.films.filter(id => String(id) !== filmId);
-                saveListes(listes);
-                afficherListes();
+            const grid = document.createElement("div");
+            grid.classList.add("liste-films-grid");
+
+            if (!liste.films || liste.films.length === 0) {
+                grid.innerHTML = `<p class="liste-vide">Aucun film dans cette liste.</p>`;
+            } else {
+                const promises = liste.films.map(filmId =>
+                    fetch(`${BASE_URL}/movie/${filmId}?api_key=${API_KEY}&language=${LANG}`)
+                        .then(res => res.json())
+                );
+                const films = await Promise.all(promises);
+
+                films.forEach(film => {
+                    const card = document.createElement("div");
+                    card.classList.add("film-card");
+
+                    const poster = film.poster_path
+                        ? `${IMG_URL}${film.poster_path}`
+                        : "https://placehold.co/300x450?text=Pas+d%27image";
+
+                    card.innerHTML = `
+                        <img src="${poster}" alt="${film.title}" loading="lazy">
+                        <button class="btn-retirer-film" data-film-id="${film.id}" data-liste-id="${liste.id}">✕</button>
+                        <div class="film-card-info">
+                            <div class="film-card-title">${film.title}</div>
+                        </div>
+                    `;
+
+                    card.addEventListener("click", (e) => {
+                        if (e.target.classList.contains("btn-retirer-film")) return;
+                        allerVers("film", { id: film.id });
+                    });
+
+                    grid.appendChild(card);
+                });
             }
+
+            section.appendChild(grid);
+            container.appendChild(section);
+        }
+
+        document.querySelectorAll(".btn-supprimer-liste").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                const listeId = btn.dataset.id;
+                try {
+                    await fetch(`/api/users/${utilisateur.id}/listes/${listeId}`, {
+                        method: "DELETE",
+                        headers: authHeaders()
+                    });
+                    afficherListes();
+                } catch (err) {
+                    console.error("Erreur suppression liste :", err);
+                }
+            });
         });
-    });
+
+        document.querySelectorAll(".btn-retirer-film").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                const filmId = btn.dataset.filmId;
+                const listeId = btn.dataset.listeId;
+                try {
+                    await fetch(`/api/users/${utilisateur.id}/listes/${listeId}/films/${filmId}`, {
+                        method: "DELETE",
+                        headers: authHeaders()
+                    });
+                    afficherListes();
+                } catch (err) {
+                    console.error("Erreur suppression film :", err);
+                }
+            });
+        });
+
+    } catch (err) {
+        container.innerHTML = "<p>Impossible de charger vos listes.</p>";
+        console.error(err);
+    }
 }
 
-// ── NOUVELLE LISTE ──
 document.getElementById("btn-nouvelle-liste").addEventListener("click", () => {
     document.getElementById("nouvelle-liste-form").classList.toggle("hidden");
     document.getElementById("input-nouvelle-liste").focus();
 });
 
-document.getElementById("btn-confirmer-liste").addEventListener("click", () => {
+document.getElementById("btn-confirmer-liste").addEventListener("click", async () => {
     const nom = document.getElementById("input-nouvelle-liste").value.trim();
     const message = document.getElementById("liste-message");
+    const utilisateur = getUtilisateurConnecte();
 
-    if (!nom) {
-        message.textContent = "Veuillez entrer un nom de liste.";
-        return;
+    if (!nom) { message.textContent = "Veuillez entrer un nom de liste."; return; }
+
+    try {
+        await fetch(`/api/users/${utilisateur.id}/listes`, {
+            method: "POST",
+            headers: authHeaders(),
+            body: JSON.stringify({ nom })
+        });
+
+        document.getElementById("input-nouvelle-liste").value = "";
+        document.getElementById("nouvelle-liste-form").classList.add("hidden");
+        message.textContent = `Liste "${nom}" créée !`;
+        setTimeout(() => message.textContent = "", 3000);
+        afficherListes();
+    } catch (err) {
+        console.error("Erreur création liste :", err);
     }
-
-    const listes = getListes();
-    const nouvelle = { id: Date.now(), nom, films: [] };
-    listes.push(nouvelle);
-    saveListes(listes);
-
-    document.getElementById("input-nouvelle-liste").value = "";
-    document.getElementById("nouvelle-liste-form").classList.add("hidden");
-    message.textContent = `Liste "${nom}" créée !`;
-    setTimeout(() => message.textContent = "", 3000);
-
-    afficherListes();
 });
 
-// ── INITIALISATION ──
 afficherListes();

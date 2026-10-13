@@ -4,18 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="CSS/StyleMesListes.css">
+    <link rel="stylesheet" href="CSS/StyleNav.css">
+    <script src="JS/Router.js" defer></script>
     <script src="JS/MesListes.js" defer></script>
-    <title>MoviesBox - Mes Listes</title>
+    <title>Cineclub</title>
 </head>
 <body>
 
     <header id="main-header">
         <div id="header-top">
-            <a href="accueil.html" id="logo">MoviesBox</a>
+            <h1 id="logo">Cineclub</h1>
+            <div id="search-bar">
+                <input type="text" id="search-input" placeholder="Rechercher un film...">
+                <button id="search-btn">🔍</button>
+            </div>
             <nav id="main-nav">
-                <a href="MesFilms.html">Mes films</a>
-                <a href="MesListes.html" class="active">Mes listes</a>
-                <a href="Connexion.html" id="logout">Déconnexion</a>
+                <a href="Accueil">Accueil</a>
+                <a href="MesFilms">Mes films</a>
+                <a href="MesListes" class="active">Mes listes</a>
+                <a href="Podcast">Podcasts</a>
+                <a href="Connexion" id="logout" onclick="seDeconnecter()">Déconnexion</a>
             </nav>
         </div>
     </header>

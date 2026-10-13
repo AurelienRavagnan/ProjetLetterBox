@@ -10,6 +10,14 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "express": "^5.2.1"
+<<<<<<< HEAD
+    "bcrypt": "^6.0.0",
+=======
+>>>>>>> 3b53c82f2b772dddb10c7541eaf8be5f71af1595
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.9.0",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "rss-parser": "^3.13.0"
   }
 }

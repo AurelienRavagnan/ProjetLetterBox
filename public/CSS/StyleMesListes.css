@@ -73,6 +73,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
 #main-content h2 {
@@ -109,6 +111,7 @@ body {
 #nouvelle-liste-form {
     display: flex;
     gap: 0.75rem;
+    flex-wrap: wrap;
 }
 
 #nouvelle-liste-form.hidden {
@@ -153,7 +156,6 @@ body {
     min-height: 1.2rem;
 }
 
-/* ── LISTES ── */
 #listes-container {
     display: flex;
     flex-direction: column;
@@ -168,6 +170,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
 .btn-supprimer-liste {
@@ -189,7 +193,6 @@ body {
     gap: 1.2rem;
 }
 
-/* ── CARTE FILM ── */
 .film-card {
     background-color: #1e1e1e;
     border-radius: 10px;
@@ -250,7 +253,6 @@ body {
     color: #e05c5c;
 }
 
-/* ── MESSAGE VIDE ── */
 #message-vide {
     text-align: center;
     color: #555;
@@ -272,4 +274,29 @@ body {
     color: #555;
     font-size: 0.9rem;
     font-style: italic;
+}
+
+/* ── RESPONSIVE TABLETTE ── */
+@media (max-width: 768px) {
+    #main-header {
+        padding: 0.75rem 1rem;
+    }
+
+    #main-nav {
+        gap: 1rem;
+    }
+
+    #main-content {
+        padding: 0 1rem;
+        margin: 1.5rem auto;
+    }
+
+    #input-nouvelle-liste {
+        width: 100%;
+    }
+
+    .liste-films-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 1rem;
+    }
 }

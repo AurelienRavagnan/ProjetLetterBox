@@ -34,8 +34,8 @@ function creerCarteFilm(film) {
     `;
 
     card.addEventListener("click", () => {
-    window.location.href = `film.html?id=${film.id}`;
-});
+        allerVers("film", { id: film.id });
+    });
 
     return card;
 }
@@ -61,7 +61,6 @@ async function chargerFilms(endpoint, gridId) {
 // ── RECHERCHE ──
 async function rechercherFilms(query) {
     const gridPopulaires = document.getElementById("grid-populaires");
-    const gridTopRated = document.getElementById("grid-top-rated");
     const sectionPopulaires = document.getElementById("section-populaires");
     const sectionTopRated = document.getElementById("section-top-rated");
 
@@ -103,9 +102,7 @@ document.getElementById("search-btn").addEventListener("click", () => {
 });
 
 document.getElementById("search-input").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-        rechercherFilms(e.target.value);
-    }
+    if (e.key === "Enter") rechercherFilms(e.target.value);
 });
 
 // ── INITIALISATION ──

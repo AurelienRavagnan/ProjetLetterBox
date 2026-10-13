@@ -4,18 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="CSS/StyleFilm.css">
+    <link rel="stylesheet" href="CSS/StyleNav.css">
+    <script src="JS/Router.js" defer></script>
     <script src="JS/Film.js" defer></script>
-    <title>MoviesBox - Film</title>
+    <title>Cineclub</title>
 </head>
 <body>
 
     <header id="main-header">
         <div id="header-top">
-            <a href="accueil.html" id="logo">MoviesBox</a>
+            <h1 id="logo">Cineclub</h1>
+            <div id="search-bar">
+                <input type="text" id="search-input" placeholder="Rechercher un film...">
+                <button id="search-btn">🔍</button>
+            </div>
             <nav id="main-nav">
-                <a href="MesFilms.html">Mes films</a>
-                <a href="MesListes.html">Mes listes</a>
-                <a href="Connexion.html" id="logout">Déconnexion</a>
+                <a href="Accueil">Accueil</a>
+                <a href="MesFilms">Mes films</a>
+                <a href="MesListes">Mes listes</a>
+                <a href="Podcast">Podcasts</a>
+                <a href="Connexion" id="logout" onclick="seDeconnecter()">Déconnexion</a>
             </nav>
         </div>
     </header>
@@ -57,23 +65,49 @@
 
                     <div id="ajout-liste">
                         <p class="action-label">Ajouter à une liste</p>
-                        <div id="liste-actions">
-                            <select id="select-liste">
-                                <option value="">-- Choisir une liste --</option>
-                            </select>
-                            <button id="btn-ajouter-liste">Ajouter</button>
-                            <button id="btn-nouvelle-liste">+ Nouvelle liste</button>
+
+                        <!-- Visible seulement si l'utilisateur a déjà des listes -->
+                        <div id="liste-existante" style="display: none;">
+                            <div id="liste-actions">
+                                <select id="select-liste">
+                                    <option value="">-- Choisir une liste --</option>
+                                </select>
+                                <button id="btn-ajouter-liste">Ajouter</button>
+                            </div>
                         </div>
+
+                        <!-- Toujours visible -->
+                        <button id="btn-nouvelle-liste">+ Nouvelle liste</button>
                         <div id="nouvelle-liste-form" class="hidden">
                             <input type="text" id="input-nouvelle-liste" placeholder="Nom de la liste">
                             <button id="btn-confirmer-liste">Créer et ajouter</button>
                         </div>
+
                         <p id="liste-message"></p>
+                    </div>
+
+                    <!-- ── CRITIQUE PERSONNELLE ── -->
+                    <div id="critique-section">
+                        <p class="action-label">Votre critique</p>
+                        <textarea id="avis-textarea" placeholder="Qu'avez-vous pensé de ce film ?"></textarea>
+                        <div id="critique-actions">
+                            <button id="btn-publier-avis">Publier</button>
+                            <button id="btn-supprimer-avis" class="hidden">Supprimer ma critique</button>
+                        </div>
+                        <p id="avis-message"></p>
                     </div>
 
                 </div>
             </div>
         </div>
+
+        <!-- ── AVIS DES MEMBRES ── -->
+        <section id="avis-section">
+            <p class="action-label">Avis des membres</p>
+            <div id="liste-avis">
+                <p id="avis-vide" class="avis-placeholder">Aucun avis pour ce film.</p>
+            </div>
+        </section>
 
     </main>
 

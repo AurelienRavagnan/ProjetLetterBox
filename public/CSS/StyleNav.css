@@ -1,0 +1,62 @@
+/* ===================================================
+   STYLENAV.CSS — Navigation responsive sans hamburger
+   À inclure dans TOUS les fichiers HTML après le CSS de la page
+   =================================================== */
+
+/* Cache le hamburger — on ne l'utilise plus */
+#hamburger,
+#hamburger-close,
+#nav-overlay {
+    display: none !important;
+}
+
+/* ── TABLETTE ── */
+@media (max-width: 768px) {
+    #main-header {
+        padding: 0 1rem;
+    }
+
+    #header-top {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 1rem;
+    }
+
+    #header-top::-webkit-scrollbar {
+        display: none;
+    }
+
+    #main-nav {
+        gap: 1rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    #main-nav a {
+        font-size: 0.88rem;
+    }
+}
+
+/* ── MOBILE ── */
+@media (max-width: 480px) {
+    #logo {
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+    #main-nav {
+        gap: 0.75rem;
+    }
+
+    #main-nav a {
+        font-size: 0.82rem;
+    }
+
+    /* Sur l'accueil, la search bar passe en dessous */
+    #search-bar {
+        order: 3;
+        width: 100%;
+        flex: unset;
+    }
+}
